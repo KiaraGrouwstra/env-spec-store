@@ -66,6 +66,20 @@
             mkdir -p $out/schemas
             cp ${./schemas}/*.env.schema $out/schemas/
             ${pkgs.lib.getExe self.packages.${system}.catalog} ${./schemas} > $out/catalog.json
+            # GitHub Pages does not list directories, so each directory gets an index.
+            for dir in $out $out/schemas; do
+              {
+                echo '<!doctype html><meta charset="utf-8"><title>env-spec store</title>'
+                echo "<h1>env-spec store: ''${dir#$out}/</h1><ul>"
+                for path in "$dir"/*; do
+                  file=$(basename "$path")
+                  [ "$file" = index.html ] && continue
+                  [ -d "$path" ] && file="$file/"
+                  echo "<li><a href=\"$file\">$file</a></li>"
+                done
+                echo '</ul><p><a href="https://github.com/KiaraGrouwstra/env-spec-store">Source</a></p>'
+              } > "$dir/index.html"
+            done
           '';
         }
       );
