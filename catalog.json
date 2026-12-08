@@ -1,0 +1,1935 @@
+{
+  "version": 1,
+  "schemas": [
+    {
+      "name": "cdxgen",
+      "description": "Environment variables of the cdxgen service of github:ngi-nix/forge.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/cdxgen.env.schema",
+      "variables": [
+        {
+          "name": "CDXGEN_DEBUG_MODE",
+          "description": "Verbosity of the service logs.",
+          "type": "enum",
+          "enum": [
+            "info",
+            "debug",
+            "verbose"
+          ],
+          "default": "info"
+        },
+        {
+          "name": "FETCH_LICENSE",
+          "description": "Query public registries to resolve package licenses.",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "difft",
+      "description": "Environment variables of difft 0.72.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/difft.env.schema",
+      "variables": [
+        {
+          "name": "DFT_CONTEXT",
+          "description": "Sets `-c` of `difft`.",
+          "default": "3"
+        },
+        {
+          "name": "DFT_WIDTH",
+          "description": "Sets `--width` of `difft`."
+        },
+        {
+          "name": "DFT_TAB_WIDTH",
+          "description": "Sets `--tab-width` of `difft`.",
+          "default": "4"
+        },
+        {
+          "name": "DFT_DISPLAY",
+          "description": "Display mode for showing results. side-by-side: Display the before file and the after file in two separate columns, with line numbers aligned according to unchanged content. If a change is exclusively additions or exclusively removals, use a single column. side-by-side-show-both: The same as side-by-side, but always uses two columns. inline: A single column display, closer to traditional diff display. json: Output the results as a machine-readable JSON array with an element per file. Sets `--display` of `difft`.",
+          "type": "enum",
+          "enum": [
+            "side-by-side",
+            "side-by-side-show-both",
+            "inline",
+            "json"
+          ],
+          "default": "side-by-side"
+        },
+        {
+          "name": "DFT_COLOR",
+          "description": "When to use color output. Sets `--color` of `difft`.",
+          "type": "enum",
+          "enum": [
+            "always",
+            "auto",
+            "never"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "DFT_BACKGROUND",
+          "description": "Set the background brightness. Difftastic will prefer brighter colours on dark backgrounds. Sets `--background` of `difft`.",
+          "type": "enum",
+          "enum": [
+            "dark",
+            "light"
+          ],
+          "default": "dark"
+        },
+        {
+          "name": "DFT_SYNTAX_HIGHLIGHT",
+          "description": "Enable or disable syntax highlighting. Sets `--syntax-highlight` of `difft`.",
+          "type": "enum",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on"
+        },
+        {
+          "name": "DFT_EXIT_CODE",
+          "description": "Set the exit code to 1 if there are syntactic changes in any files. For files where there is no detected language (e.g. unsupported language or binary files), sets the exit code if there are any byte changes. Sets `--exit-code` of `difft`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DFT_STRIP_CR",
+          "description": "Remove any carriage return characters before diffing. This can be helpful when dealing with files on Windows that contain CRLF, i.e. `\\r\\n`. When disabled, difftastic will consider multiline string literals (in code) or multiline text (e.g. in HTML) to differ if the two input files have different line endings. Sets `--strip-cr` of `difft`.",
+          "type": "enum",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "default": "on"
+        },
+        {
+          "name": "DFT_CHECK_ONLY",
+          "description": "Report whether there are any changes, but don't calculate them. Much faster. Sets `--check-only` of `difft`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DFT_IGNORE_COMMENTS",
+          "description": "Don't consider comments when diffing. Sets `--ignore-comments` of `difft`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DFT_SKIP_UNCHANGED",
+          "description": "Don't display anything if a file is unchanged. This is useful when comparing directories of files. Sets `--skip-unchanged` of `difft`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DFT_OVERRIDE",
+          "description": "Associate this glob pattern with this language, overriding normal language detection. For example: $ difft --override='*.c:C++' old.c new.c See --list-languages for the list of language names. Language names are matched case insensitively. Overrides may also specify the language \"text\" to treat a file as plain text. This argument may be given more than once. For example: $ difft --override='CustomFile:json' --override='*.c:text' old.c new.c To configure multiple overrides using environment variables, difftastic also accepts DFT_OVERRIDE_1 up to DFT_OVERRIDE_9. $ export DFT_OVERRIDE='CustomFile:json' $ export DFT_OVERRIDE_1='*.c:text' $ export DFT_OVERRIDE_2='*.js:javascript jsx' When multiple overrides are specified, the first matching override wins. Sets `--override` of `difft`."
+        },
+        {
+          "name": "DFT_OVERRIDE_BINARY",
+          "description": "Always treat file names matching this glob as binary files, ignoring the default heuristics for binary detection. For example: $ difft --override-binary='*.gz' old.gz new.gz This argument may be given more than once. For example: $ difft --override-binary='*.gz' --override-binary='foo.pickle' old.gz new.gz To configure multiple overrides using environment variables, difftastic also accepts DFT_OVERRIDE_BINARY_1 up to DFT_OVERRIDE_BINARY_9. $ export DFT_OVERRIDE_BINARY='*.gz' $ export DFT_OVERRIDE_BINARY_1='*.bz2' $ export DFT_OVERRIDE_BINARY_2='foo.pickle'. Sets `--override-binary` of `difft`."
+        },
+        {
+          "name": "DFT_BYTE_LIMIT",
+          "description": "Use a line-oriented diff if either input file exceeds this size. Sets `--byte-limit` of `difft`.",
+          "default": "1000000"
+        },
+        {
+          "name": "DFT_GRAPH_LIMIT",
+          "description": "Use a line-oriented diff if the internal graph exceeds this number of vertices. This limit controls the worst case runtime and memory usage for difftastic. Higher values will allow difftastic to perform a structural diff in more cases. Higher values will also increase the time before difftastic gives up on structural diffing, and increase peak memory usage. Sets `--graph-limit` of `difft`.",
+          "default": "3000000"
+        },
+        {
+          "name": "DFT_PARSE_ERROR_LIMIT",
+          "description": "Use a line-oriented diff if the number of parse errors exceeds this value. A value of 0 means that any parse error will make difftastic use a line-oriented diff. Sets `--parse-error-limit` of `difft`.",
+          "default": "0"
+        },
+        {
+          "name": "DFT_SORT_PATHS",
+          "description": "When diffing a directory, output the results sorted by path. This is slower. Sets `--sort-paths` of `difft`.",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "dufs",
+      "description": "Environment variables of dufs 0.47.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/dufs.env.schema",
+      "variables": [
+        {
+          "name": "DUFS_CONFIG",
+          "description": "Specify configuration file. Sets `-c` of `dufs`."
+        },
+        {
+          "name": "DUFS_BIND",
+          "description": "Specify bind address or unix socket. Sets `-b` of `dufs`."
+        },
+        {
+          "name": "DUFS_PORT",
+          "description": "Specify port to listen on [default: 5000]. Sets `-p` of `dufs`."
+        },
+        {
+          "name": "DUFS_PATH_PREFIX",
+          "description": "Specify a path prefix. Sets `--path-prefix` of `dufs`."
+        },
+        {
+          "name": "DUFS_HIDDEN",
+          "description": "Hide paths from directory listings, e.g. tmp,*.log,*.lock. Sets `--hidden` of `dufs`."
+        },
+        {
+          "name": "DUFS_AUTH",
+          "description": "Add auth roles, e.g. user:pass@/dir1:rw,/dir2. Sets `-a` of `dufs`."
+        },
+        {
+          "name": "DUFS_ALLOW_ALL",
+          "description": "Allow all operations. Sets `-A` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_UPLOAD",
+          "description": "Allow upload files/folders. Sets `--allow-upload` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_DELETE",
+          "description": "Allow delete files/folders. Sets `--allow-delete` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_SEARCH",
+          "description": "Allow search files/folders. Sets `--allow-search` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_SYMLINK",
+          "description": "Allow symlink to files/folders outside root directory. Sets `--allow-symlink` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_ARCHIVE",
+          "description": "Allow download folders as archive file. Sets `--allow-archive` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ALLOW_HASH",
+          "description": "Allow ?hash query to get file sha256 hash. Sets `--allow-hash` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ENABLE_CORS",
+          "description": "Enable CORS, sets `Access-Control-Allow-Origin: *`. Sets `--enable-cors` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_RENDER_INDEX",
+          "description": "Serve index.html when requesting a directory, returns 404 if not found index.html. Sets `--render-index` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_RENDER_TRY_INDEX",
+          "description": "Serve index.html when requesting a directory, returns directory listing if not found index.html. Sets `--render-try-index` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_RENDER_SPA",
+          "description": "Serve SPA(Single Page Application). Sets `--render-spa` of `dufs`.",
+          "type": "boolean"
+        },
+        {
+          "name": "DUFS_ASSETS",
+          "description": "Set the path to the assets directory for overriding the built-in assets. Sets `--assets` of `dufs`."
+        },
+        {
+          "name": "DUFS_LOG_FORMAT",
+          "description": "Customize http log format. Sets `--log-format` of `dufs`."
+        },
+        {
+          "name": "DUFS_LOG_FILE",
+          "description": "Specify the file to save logs to, other than stdout/stderr. Sets `--log-file` of `dufs`."
+        },
+        {
+          "name": "DUFS_COMPRESS",
+          "description": "Set zip compress level [default: low]. Sets `--compress` of `dufs`.",
+          "type": "enum",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        {
+          "name": "DUFS_TLS_CERT",
+          "description": "Path to an SSL/TLS certificate to serve with HTTPS. Sets `--tls-cert` of `dufs`."
+        },
+        {
+          "name": "DUFS_TLS_KEY",
+          "description": "Path to the SSL/TLS certificate's private key. Sets `--tls-key` of `dufs`."
+        }
+      ]
+    },
+    {
+      "name": "fnox",
+      "description": "Environment variables of fnox 1.42.1.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/fnox.env.schema",
+      "variables": [
+        {
+          "name": "FNOX_NON_INTERACTIVE",
+          "description": "Never prompt or open a browser; use only cached or non-interactive auth. Sets `--non-interactive` of `fnox`.",
+          "type": "boolean"
+        },
+        {
+          "name": "FNOX_AGE_KEY_FILE",
+          "description": "Path to an age identity file for decrypting age secrets. Sets `age_key_file` of the configuration of `fnox`."
+        },
+        {
+          "name": "FNOX_HTTP_TIMEOUT",
+          "description": "Timeout for HTTP requests that fnox makes itself. Sets `http_timeout` of the configuration of `fnox`.",
+          "default": "30s"
+        },
+        {
+          "name": "FNOX_IF_MISSING",
+          "description": "What to do when any secret cannot be resolved, overriding the config. Sets `if_missing` of the configuration of `fnox`."
+        },
+        {
+          "name": "FNOX_IF_MISSING_DEFAULT",
+          "description": "What to do when a secret cannot be resolved, if the config does not say. Sets `if_missing_default` of the configuration of `fnox`."
+        },
+        {
+          "name": "FNOX_NO_DEFAULTS",
+          "description": "Use only the selected profile's secrets, without top-level `[secrets]`. Sets `no_defaults` of the configuration of `fnox`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "FNOX_PROFILE",
+          "description": "Profiles to use, separated by commas. Sets `profile` of the configuration of `fnox`."
+        },
+        {
+          "name": "FNOX_SHELL_OUTPUT",
+          "description": "How much shell integration prints when it loads or unloads secrets. Sets `shell_integration_output` of the configuration of `fnox`.",
+          "default": "normal"
+        }
+      ]
+    },
+    {
+      "name": "garage",
+      "description": "Environment variables of the garage service of github:ngi-nix/forge.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/garage.env.schema",
+      "variables": [
+        {
+          "name": "RUST_LOG",
+          "description": "Log filter of the service, for example `garage=debug`.",
+          "default": "netapp=info,garage=info"
+        },
+        {
+          "name": "GARAGE_LOG_FORMAT",
+          "description": "Format of the service logs.",
+          "type": "enum",
+          "enum": [
+            "text",
+            "json"
+          ],
+          "default": "text"
+        },
+        {
+          "name": "GARAGE_DEFAULT_ACCESS_KEY",
+          "description": "ID of the default S3 API key (`defaultAccessKey`), with at least 8 characters."
+        },
+        {
+          "name": "GARAGE_DEFAULT_SECRET_KEY",
+          "description": "Secret of the default S3 API key (`defaultAccessKey`), with at least 16 characters."
+        },
+        {
+          "name": "GARAGE_DEFAULT_BUCKET",
+          "description": "Name of the default bucket (`defaultBucket`)."
+        },
+        {
+          "name": "GARAGE_CONFIG_FILE",
+          "description": "Path of the configuration file. The default is `$XDG_CONFIG_HOME/garage.toml`."
+        },
+        {
+          "name": "GARAGE_ADMIN_TOKEN",
+          "description": "Token of the admin API. Replaces `admin.admin_token` of `garage.toml`."
+        },
+        {
+          "name": "GARAGE_ADMIN_TOKEN_FILE",
+          "description": "File that contains the token of the admin API. Replaces `admin.admin_token` of `garage.toml` and `GARAGE_ADMIN_TOKEN`."
+        },
+        {
+          "name": "GARAGE_METRICS_TOKEN",
+          "description": "Token of the metrics endpoint `/metrics`. Replaces `admin.metrics_token` of `garage.toml`."
+        },
+        {
+          "name": "GARAGE_METRICS_TOKEN_FILE",
+          "description": "File that contains the token of the metrics endpoint. Replaces `admin.metrics_token` of `garage.toml` and `GARAGE_METRICS_TOKEN`."
+        },
+        {
+          "name": "GARAGE_ALLOW_WORLD_READABLE_SECRETS",
+          "description": "Accept files with secrets that all users can read. Replaces `allow_world_readable_secrets` of `garage.toml`.",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "git-cliff",
+      "description": "Environment variables of git-cliff 2.14.2.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/git-cliff.env.schema",
+      "variables": [
+        {
+          "name": "GIT_CLIFF_TEMPLATES_DIR",
+          "description": "Sets the directory to look up user-defined templates for `--init`. Sets `--templates-dir` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_CONFIG",
+          "description": "Sets the configuration file. Sets `-c` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_CONFIG_URL",
+          "description": "Sets the URL for the configuration file. Sets `--config-url` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_WORKDIR",
+          "description": "Sets the working directory. Sets `-w` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_REPOSITORY",
+          "description": "Sets the git repository. Sets `-r` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_INCLUDE_PATH",
+          "description": "Sets the path to include related commits. Sets `--include-path` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_EXCLUDE_PATH",
+          "description": "Sets the path to exclude related commits. Sets `--exclude-path` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_TAG_PATTERN",
+          "description": "Sets the regex for matching git tags. Sets `--tag-pattern` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_WITH_COMMIT",
+          "description": "Sets custom commit messages to include in the changelog. Sets `--with-commit` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_WITH_TAG_MESSAGE",
+          "description": "Sets custom message for the latest release. Sets `--with-tag-message` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_SKIP_TAGS",
+          "description": "Sets the tags to skip in the changelog. Sets `--skip-tags` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_IGNORE_TAGS",
+          "description": "Sets the tags to ignore in the changelog. Sets `--ignore-tags` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_COUNT_TAGS",
+          "description": "Sets the tags to count in the changelog. Sets `--count-tags` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_LIMIT_TAGS",
+          "description": "Limits the number of tags to process. Sets `--limit-tags` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_SKIP_COMMIT",
+          "description": "Sets commits that will be skipped in the changelog. Sets `--skip-commit` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_PREPEND",
+          "description": "Prepends entries to the given changelog file. Sets `-p` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_OUTPUT",
+          "description": "Writes output to the given file. Sets `-o` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_TAG",
+          "description": "Sets the tag for the latest version. Sets `-t` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_TEMPLATE",
+          "description": "Sets the template for the changelog body. Sets `-b` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_CONTEXT",
+          "description": "Generates changelog from a JSON context. Sets `--from-context` of `git-cliff`."
+        },
+        {
+          "name": "GITHUB_TOKEN",
+          "description": "Sets the GitHub API token. Sets `--github-token` of `git-cliff`."
+        },
+        {
+          "name": "GITHUB_REPO",
+          "description": "Sets the GitHub repository. Sets `--github-repo` of `git-cliff`."
+        },
+        {
+          "name": "GITLAB_TOKEN",
+          "description": "Sets the GitLab API token. Sets `--gitlab-token` of `git-cliff`."
+        },
+        {
+          "name": "GITLAB_REPO",
+          "description": "Sets the GitLab repository. Sets `--gitlab-repo` of `git-cliff`."
+        },
+        {
+          "name": "GITEA_TOKEN",
+          "description": "Sets the Gitea API token. Sets `--gitea-token` of `git-cliff`."
+        },
+        {
+          "name": "GITEA_REPO",
+          "description": "Sets the Gitea repository. Sets `--gitea-repo` of `git-cliff`."
+        },
+        {
+          "name": "BITBUCKET_TOKEN",
+          "description": "Sets the Bitbucket API token. Sets `--bitbucket-token` of `git-cliff`."
+        },
+        {
+          "name": "BITBUCKET_REPO",
+          "description": "Sets the Bitbucket repository. Sets `--bitbucket-repo` of `git-cliff`."
+        },
+        {
+          "name": "AZURE_DEVOPS_TOKEN",
+          "description": "Sets the Azure DevOps API token. Sets `--azure-devops-token` of `git-cliff`."
+        },
+        {
+          "name": "AZURE_DEVOPS_REPO",
+          "description": "Sets the Azure DevOps repository. Sets `--azure-devops-repo` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_HTTP_TIMEOUT",
+          "description": "Sets the HTTP timeout for remote metadata requests in seconds. Sets `--http-timeout` of `git-cliff`."
+        },
+        {
+          "name": "GIT_CLIFF_OFFLINE",
+          "description": "Disable network access for remote repositories. Sets `--offline` of `git-cliff`.",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "ironcalc",
+      "description": "Environment variables of the ironcalc service of github:ngi-nix/forge.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/ironcalc.env.schema",
+      "variables": [
+        {
+          "name": "IRONCALC_DB_PATH",
+          "description": "Path of the SQLite database. The service creates the database if it does not exist.",
+          "default": "/var/lib/ironcalc/ironcalc.sqlite"
+        },
+        {
+          "name": "ROCKET_ADDRESS",
+          "description": "IP address on which the web server listens.",
+          "default": "0.0.0.0"
+        }
+      ]
+    },
+    {
+      "name": "just",
+      "description": "Environment variables of just 1.59.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/just.env.schema",
+      "variables": [
+        {
+          "name": "JUST_ALIAS_STYLE",
+          "description": "Set list command alias display style. Sets `--alias-style` of `just`.",
+          "type": "enum",
+          "enum": [
+            "left",
+            "right",
+            "separate"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "JUST_ALLOW_MISSING",
+          "description": "Ignore missing recipe and module errors. Sets `--allow-missing` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_CEILING",
+          "description": "Do not ascend above <CEILING> directory when searching for a justfile. Sets `--ceiling` of `just`."
+        },
+        {
+          "name": "JUST_CHOOSER",
+          "description": "Override binary invoked by `--choose`. Sets `--chooser` of `just`."
+        },
+        {
+          "name": "JUST_COLOR",
+          "description": "Print colorful output. Sets `--color` of `just`.",
+          "type": "enum",
+          "enum": [
+            "always",
+            "auto",
+            "never"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "JUST_COMMAND_COLOR",
+          "description": "Echo recipe lines in <COMMAND-COLOR>. Sets `--command-color` of `just`.",
+          "type": "enum",
+          "enum": [
+            "black",
+            "blue",
+            "cyan",
+            "green",
+            "purple",
+            "red",
+            "yellow"
+          ]
+        },
+        {
+          "name": "JUST_COMPLETE_ALIASES",
+          "description": "Auto-complete recipe aliases. Sets `--complete-aliases` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_CYGPATH",
+          "description": "Use binary at <CYGPATH> to convert between unix and Windows paths. Sets `--cygpath` of `just`.",
+          "default": "cygpath"
+        },
+        {
+          "name": "JUST_DEFAULT_LIST",
+          "description": "List recipes when no arguments are provided. Sets `--default-list` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_DOTENV_COMMAND",
+          "description": "Run <COMMAND> and load its output as an environment file. Sets `--dotenv-command` of `just`."
+        },
+        {
+          "name": "JUST_DRY_RUN",
+          "description": "Print what just would do without doing it. Sets `-n` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_DUMP_FORMAT",
+          "description": "Dump justfile as <FORMAT>. Sets `--dump-format` of `just`.",
+          "type": "enum",
+          "enum": [
+            "json",
+            "just"
+          ],
+          "default": "just"
+        },
+        {
+          "name": "JUST_EVALUATE_FORMAT",
+          "description": "Print evaluated variables in <FORMAT>. Sets `--evaluate-format` of `just`.",
+          "type": "enum",
+          "enum": [
+            "just",
+            "shell"
+          ],
+          "default": "just"
+        },
+        {
+          "name": "JUST_EXPLAIN",
+          "description": "Print recipe doc comment before running it. Sets `--explain` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_GROUP",
+          "description": "Only list recipes in <GROUP>. Sets `--group` of `just`."
+        },
+        {
+          "name": "JUST_HIGHLIGHT",
+          "description": "Highlight echoed recipe lines in bold. Sets `--highlight` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_INDENTATION",
+          "description": "Indent recipes bodies with <INDENTATION>. Sets `--indentation` of `just`."
+        },
+        {
+          "name": "JUST_JOBS",
+          "description": "Run at most <N> recipes simultaneously with the [parallel] attribute. Sets `--jobs` of `just`."
+        },
+        {
+          "name": "JUST_JUSTFILE",
+          "description": "Use <JUSTFILE> as justfile or `-` to read from standard input. Sets `-f` of `just`."
+        },
+        {
+          "name": "JUST_JUSTFILE_NAME",
+          "description": "Search for justfile named <NAME>, accepts multiple `,`-separated values and may be repeated. Sets `--justfile-name` of `just`."
+        },
+        {
+          "name": "JUST_LIST_HEADING",
+          "description": "Print <TEXT> before list. Sets `--list-heading` of `just`.",
+          "default": "Available recipes:\n"
+        },
+        {
+          "name": "JUST_LIST_PREFIX",
+          "description": "Print <TEXT> before each list item. Sets `--list-prefix` of `just`.",
+          "default": "    "
+        },
+        {
+          "name": "JUST_LIST_SUBMODULES",
+          "description": "List recipes in submodules. Sets `--list-submodules` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_NO_ALIASES",
+          "description": "Don't show aliases in list. Sets `--no-aliases` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_NO_CACHE",
+          "description": "Bypass recipe cache. Sets `--no-cache` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_NO_DEPS",
+          "description": "Don't run recipe dependencies. Sets `--no-deps` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_NO_DOTENV",
+          "description": "Don't load `.env` file. Sets `--no-dotenv` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_NO_HIGHLIGHT",
+          "description": "Don't highlight echoed recipe lines in bold. Sets `--no-highlight` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_ONE",
+          "description": "Forbid multiple recipes from being invoked on the command line. Sets `--one` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_QUIET",
+          "description": "Suppress all output. Sets `-q` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_TEMPDIR",
+          "description": "Save temporary files to <TEMPDIR>. Sets `--tempdir` of `just`."
+        },
+        {
+          "name": "JUST_TIME",
+          "description": "Print recipe execution time. Sets `--time` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_TIMESTAMP",
+          "description": "Print recipe command timestamps. Sets `--timestamp` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_TIMESTAMP_FORMAT",
+          "description": "Timestamp format string. Sets `--timestamp-format` of `just`.",
+          "default": "%H:%M:%S"
+        },
+        {
+          "name": "JUST_UNSORTED",
+          "description": "Return list and summary entries in source order. Sets `-u` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_UNSTABLE",
+          "description": "Enable unstable features. Sets `--unstable` of `just`.",
+          "type": "boolean"
+        },
+        {
+          "name": "JUST_VERBOSE",
+          "description": "Use verbose output. Sets `-v` of `just`.",
+          "type": "integer"
+        },
+        {
+          "name": "JUST_WORKING_DIRECTORY",
+          "description": "Use <WORKING-DIRECTORY> as working directory. Sets `-d` of `just`."
+        },
+        {
+          "name": "JUST_YES",
+          "description": "Automatically confirm all recipes. Sets `--yes` of `just`.",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "miniserve",
+      "description": "Environment variables of miniserve 0.35.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/miniserve.env.schema",
+      "variables": [
+        {
+          "name": "MINISERVE_VERBOSE",
+          "description": "Be verbose, includes emitting access logs. Sets `-v` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVER_TEMP_UPLOAD_DIRECTORY",
+          "description": "The path to where file uploads will be written to before being moved to their correct location. It's wise to make sure that this directory will be written to disk and not into memory. Sets `--temp-directory` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_INDEX",
+          "description": "The name of a directory index file to serve, like \"index.html\". Sets `--index` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_SPA",
+          "description": "Activate SPA (Single Page Application) mode. Sets `--spa` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_QUIET",
+          "description": "Reduce output and silence warnings. Sets `--quiet` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_PRETTY_URLS",
+          "description": "Activate Pretty URLs mode. Sets `--pretty-urls` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_PORT",
+          "description": "Port to use. Sets `-p` of `miniserve`.",
+          "default": "8080"
+        },
+        {
+          "name": "MINISERVE_INTERFACE",
+          "description": "Interface to listen on. Sets `-i` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_WORKERS",
+          "description": "Number of server workers. Sets `--workers` of `miniserve`.",
+          "default": "4"
+        },
+        {
+          "name": "MINISERVE_AUTH",
+          "description": "Set authentication. Sets `-a` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_AUTH_FILE",
+          "description": "Read authentication values from a file. Sets `--auth-file` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_ROUTE_PREFIX",
+          "description": "Use a specific route prefix. Sets `--route-prefix` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_RANDOM_ROUTE",
+          "description": "Generate a random 6-hexdigit route. Sets `--random-route` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_NO_SYMLINKS",
+          "description": "Hide symlinks in listing and prevent them from being followed. Sets `-P` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_HIDDEN",
+          "description": "Show hidden files. Sets `-H` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_DEFAULT_SORTING_METHOD",
+          "description": "Default sorting method for file list. Sets `-S` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "name",
+            "size",
+            "date"
+          ],
+          "default": "name"
+        },
+        {
+          "name": "MINISERVE_DEFAULT_SORTING_ORDER",
+          "description": "Default sorting order for file list. Sets `-O` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        },
+        {
+          "name": "MINISERVE_COLOR_SCHEME",
+          "description": "Default color scheme. Sets `-c` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "squirrel",
+            "archlinux",
+            "ayu-dark",
+            "zenburn",
+            "monokai"
+          ],
+          "default": "squirrel"
+        },
+        {
+          "name": "MINISERVE_COLOR_SCHEME_DARK",
+          "description": "Default color scheme. Sets `-d` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "squirrel",
+            "archlinux",
+            "ayu-dark",
+            "zenburn",
+            "monokai"
+          ],
+          "default": "archlinux"
+        },
+        {
+          "name": "MINISERVE_QRCODE",
+          "description": "Enable QR code display. Sets `-q` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_ALLOWED_UPLOAD_DIR",
+          "description": "Enable file uploading (and optionally specify for which directory). Sets `-u` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_WEB_UPLOAD_CONCURRENCY",
+          "description": "Configure amount of concurrent uploads when visiting the website. Must have upload-files option enabled for this setting to matter. Sets `--web-upload-files-concurrency` of `miniserve`.",
+          "default": "0"
+        },
+        {
+          "name": "MINISERVE_CHMOD",
+          "description": "Set unix file permissions of uploaded files. Sets `--chmod` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_DIRECTORY_SIZE",
+          "description": "Enable recursive directory size calculation. Sets `--directory-size` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_MKDIR_ENABLED",
+          "description": "Enable creating directories. Sets `-U` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_PASTEBIN_ENABLED",
+          "description": "Enable creating pastebin 'pastes'. Sets `--pastebin` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_MEDIA_TYPE",
+          "description": "Specify uploadable media types. Sets `-m` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "image",
+            "audio",
+            "video"
+          ]
+        },
+        {
+          "name": "MINISERVE_RAW_MEDIA_TYPE",
+          "description": "Directly specify the uploadable media type expression. Sets `-M` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_ON_DUPLICATE_FILES",
+          "description": "What to do if existing files with same name is present during file upload. Sets `-o` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "error",
+            "overwrite",
+            "rename"
+          ],
+          "default": "error"
+        },
+        {
+          "name": "MINISERVE_ALLOWED_RM_DIR",
+          "description": "Enable file and directory deletion (and optionally specify for which directory). Sets `-R` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_ENABLE_TAR",
+          "description": "Enable uncompressed tar archive generation. Sets `-r` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_ENABLE_TAR_GZ",
+          "description": "Enable gz-compressed tar archive generation. Sets `-g` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_ENABLE_ZIP",
+          "description": "Enable zip archive generation. Sets `-z` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_COMPRESS_RESPONSE",
+          "description": "Compress response. Sets `-C` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_DIRS_FIRST",
+          "description": "List directories first. Sets `-D` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_TITLE",
+          "description": "Shown instead of host in page title and heading. Sets `-t` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_HEADER",
+          "description": "Inserts custom headers into the responses. Specify each header as a 'Header:Value' pair. This parameter can be used multiple times to add multiple headers. Sets `--header` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_SHOW_SYMLINK_INFO",
+          "description": "Visualize symlinks in directory listing. Sets `-l` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_HIDE_VERSION_FOOTER",
+          "description": "Hide version footer. Sets `-F` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_HIDE_THEME_SELECTOR",
+          "description": "Hide theme selector. Sets `--hide-theme-selector` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_SHOW_WGET_FOOTER",
+          "description": "If enabled, display a wget command to recursively download the current directory. Sets `-W` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_TLS_CERT",
+          "description": "TLS certificate to use. Sets `--tls-cert` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_TLS_KEY",
+          "description": "TLS private key to use. Sets `--tls-key` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_README",
+          "description": "Enable README.md rendering in directories. Sets `--readme` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_DISABLE_INDEXING",
+          "description": "Disable indexing. Sets `-I` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_ENABLE_WEBDAV",
+          "description": "Enable read-only WebDAV support (PROPFIND requests). Sets `--enable-webdav` of `miniserve`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MINISERVE_SIZE_DISPLAY",
+          "description": "Show served file size in exact bytes. Sets `--size-display` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "human",
+            "exact"
+          ],
+          "default": "human"
+        },
+        {
+          "name": "MINISERVE_FILE_EXTERNAL_URL",
+          "description": "Optional external URL (e.g., 'http://external.example.com:8081') prepended to file links in listings. Sets `--file-external-url` of `miniserve`."
+        },
+        {
+          "name": "MINISERVE_LOG_COLOR",
+          "description": "Set the color style of the log output. Sets `--log-color` of `miniserve`.",
+          "type": "enum",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    {
+      "name": "mise",
+      "description": "Environment variables of mise.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/mise.env.schema",
+      "variables": [
+        {
+          "name": "MISE_JOBS",
+          "description": "How many jobs to run in parallel; defaults to the `jobs` setting. Sets `-j` of 9 commands of `mise`."
+        },
+        {
+          "name": "MISE_QUIET",
+          "description": "Suppress non-error messages. Sets `-q` of 3 commands of `mise`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MISE_MONOREPO",
+          "description": "Also install tools from every config root in `[monorepo].config_roots`. Sets `--monorepo` of 4 commands of `mise`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MISE_TASK_OUTPUT",
+          "description": "How task output is displayed. Sets `-o` of 2 commands of `mise`."
+        },
+        {
+          "name": "MISE_TASK_REPORT_FILE",
+          "description": "Write a JSON report of every task the run scheduled to this file when the run ends. Sets `--report-file` of 2 commands of `mise`."
+        },
+        {
+          "name": "MISE_SILENT",
+          "description": "Do not show any output except for errors. Sets `-S` of 2 commands of `mise`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MISE_TASK_REMOTE_NO_CACHE",
+          "description": "Do not use the cache for remote tasks. Sets `--no-cache` of 2 commands of `mise` and `task.remote_no_cache` of the configuration of `mise`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MISE_TASK_SKIP_DEPENDS",
+          "description": "Run only the named tasks, not the tasks they depend on. Sets `--skip-deps` of 2 commands of `mise`.",
+          "type": "boolean"
+        },
+        {
+          "name": "MISE_TASK_CACHE",
+          "description": "[experimental] Set artifact cache access for this run. Sets `--task-cache` of 2 commands of `mise`.",
+          "type": "enum",
+          "enum": [
+            "read-write",
+            "read-only",
+            "write-only",
+            "off",
+            "local-only"
+          ],
+          "default": "read-write"
+        },
+        {
+          "name": "MISE_TEST_TOOL_JOBS",
+          "description": "Number of tools to test in parallel (default 4). Sets `-j` of `mise test-tool`."
+        },
+        {
+          "name": "WATCHEXEC_FILTER_FILES",
+          "description": "Files to load filters from. Sets `--filter-file` of `mise watch`."
+        },
+        {
+          "name": "WATCHEXEC_IGNORE_FILES",
+          "description": "Read ignore patterns from a file, one per line. Sets `--ignore-file` of `mise watch`."
+        }
+      ]
+    },
+    {
+      "name": "pitchfork",
+      "description": "Environment variables of pitchfork 2.35.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/pitchfork.env.schema",
+      "variables": [
+        {
+          "name": "PITCHFORK_CONTAINER",
+          "description": "Enable container/PID1 mode (reap zombies, forward signals). Sets `--container` of `pitchfork supervisor run` and `supervisor.container` of the configuration of `pitchfork`.",
+          "type": "boolean"
+        },
+        {
+          "name": "PITCHFORK_WEB_PORT",
+          "description": "Enable web UI on specified port (tries up to 10 ports if in use). Sets `--web-port` of `pitchfork supervisor run`."
+        },
+        {
+          "name": "PITCHFORK_WEB_PATH",
+          "description": "Serve web UI under a path prefix (e.g. \"ps\" serves at /ps/). Sets `--web-path` of `pitchfork supervisor run` and `web.base_path` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_API_AUTO_START",
+          "description": "Automatically start the standalone API server. Sets `api.auto_start` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_API_BIND_ADDRESS",
+          "description": "IP address the API server binds to. Sets `api.bind_address` of the configuration of `pitchfork`.",
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "PITCHFORK_API_BIND_PORT",
+          "description": "Port the standalone API server listens on. Sets `api.bind_port` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "0"
+        },
+        {
+          "name": "PITCHFORK_API_PORT_ATTEMPTS",
+          "description": "Number of consecutive ports to try if api.bind_port is in use. Sets `api.port_attempts` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "10"
+        },
+        {
+          "name": "PITCHFORK_API_TOKEN",
+          "description": "Authentication token for API access when bound to non-loopback addresses. Sets `api.token` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_BOOT_EXECUTABLE",
+          "description": "Executable path written into boot registrations. Sets `boot.executable` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_AUTOSTOP_DELAY",
+          "description": "Delay before auto-stopping daemons when leaving a directory. Sets `general.autostop_delay` of the configuration of `pitchfork`.",
+          "default": "1m"
+        },
+        {
+          "name": "PITCHFORK_INTERVAL",
+          "description": "Supervisor background task refresh interval. Sets `general.interval` of the configuration of `pitchfork`.",
+          "default": "10s"
+        },
+        {
+          "name": "PITCHFORK_LOG_FILE_LEVEL",
+          "description": "File log level (trace, debug, info, warn, error). Sets `general.log_file_level` of the configuration of `pitchfork`.",
+          "default": "info"
+        },
+        {
+          "name": "PITCHFORK_LOG",
+          "description": "Console log level (trace, debug, info, warn, error). Sets `general.log_level` of the configuration of `pitchfork`.",
+          "default": "info"
+        },
+        {
+          "name": "PITCHFORK_MISE",
+          "description": "Wrap daemon commands with mise x -- globally. Sets `general.mise` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_MISE_BIN",
+          "description": "Explicit path to the mise binary. Sets `general.mise_bin` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_READY_DELAY",
+          "description": "Default readiness delay in seconds when a daemon has no ready check configured. Sets `general.ready_delay` of the configuration of `pitchfork`.",
+          "default": "3s"
+        },
+        {
+          "name": "PITCHFORK_SHELL",
+          "description": "Shell command used to execute daemon run scripts. Sets `general.shell` of the configuration of `pitchfork`.",
+          "default": "sh -c"
+        },
+        {
+          "name": "PITCHFORK_STARTUP_LOG_TIMESTAMPS",
+          "description": "Show timestamps in startup log output. Sets `general.startup_log_timestamps` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_WINDOWS_SHELL",
+          "description": "Shell command used to execute daemon run scripts on Windows. Sets `general.windows_shell` of the configuration of `pitchfork`.",
+          "default": "cmd /C"
+        },
+        {
+          "name": "PITCHFORK_WORKTREE",
+          "description": "Enable git worktree / jj workspace auto-discovery. Sets `general.worktree` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_IPC_CONNECT_ATTEMPTS",
+          "description": "Number of connection retry attempts. Sets `ipc.connect_attempts` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "5"
+        },
+        {
+          "name": "PITCHFORK_IPC_CONNECT_MAX_DELAY",
+          "description": "Maximum delay between connection retries. Sets `ipc.connect_max_delay` of the configuration of `pitchfork`.",
+          "default": "1s"
+        },
+        {
+          "name": "PITCHFORK_IPC_CONNECT_MIN_DELAY",
+          "description": "Minimum delay between connection retries. Sets `ipc.connect_min_delay` of the configuration of `pitchfork`.",
+          "default": "100ms"
+        },
+        {
+          "name": "PITCHFORK_IPC_RATE_LIMIT",
+          "description": "Maximum IPC requests per second per connection. Sets `ipc.rate_limit` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "100"
+        },
+        {
+          "name": "PITCHFORK_IPC_RATE_LIMIT_WINDOW",
+          "description": "Rate limit sliding window duration. Sets `ipc.rate_limit_window` of the configuration of `pitchfork`.",
+          "default": "1s"
+        },
+        {
+          "name": "PITCHFORK_IPC_REQUEST_TIMEOUT",
+          "description": "Default timeout for IPC requests. Sets `ipc.request_timeout` of the configuration of `pitchfork`.",
+          "default": "5s"
+        },
+        {
+          "name": "PITCHFORK_LOG_ARCHIVE_HOOK_BATCH_SIZE",
+          "description": "Maximum log entries per archive hook invocation. Sets `logs.archive_hook.batch_size` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "1000"
+        },
+        {
+          "name": "PITCHFORK_LOG_ARCHIVE_HOOK_COMMAND",
+          "description": "Command to run before retention deletes old log entries. Sets `logs.archive_hook.command` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_LOG_LINE_RETENTION",
+          "description": "Count-based log retention (e.g. 10000). Sets `logs.line_retention` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "0"
+        },
+        {
+          "name": "PITCHFORK_LOG_FORMAT",
+          "description": "Default log format for daemons (json | logfmt | text). Sets `logs.log_format` of the configuration of `pitchfork`.",
+          "default": "text"
+        },
+        {
+          "name": "PITCHFORK_LOG_TIME_RETENTION",
+          "description": "Time-based log retention duration (e.g. '7d', '30d'). Sets `logs.time_retention` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_LOG_TIMESTAMP",
+          "description": "Show timestamps in log output. Sets `logs.timestamp` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_LOG_TIMESTAMP_FORMAT",
+          "description": "strftime format for log timestamps in `pitchfork logs` output. Sets `logs.timestamp_format` of the configuration of `pitchfork`.",
+          "default": "%m-%d %H:%M:%S"
+        },
+        {
+          "name": "PITCHFORK_PROXY_AUTO_START",
+          "description": "Automatically start daemons when accessed via proxy URL. Sets `proxy.auto_start` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_PROXY_AUTO_START_TIMEOUT",
+          "description": "Maximum time to wait for an auto-started daemon to become ready. Sets `proxy.auto_start_timeout` of the configuration of `pitchfork`.",
+          "default": "30s"
+        },
+        {
+          "name": "PITCHFORK_PROXY_AUTO_TRUST",
+          "description": "Automatically trust the generated proxy CA certificate. Sets `proxy.auto_trust` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_PROXY_DNS",
+          "description": "Run a loopback DNS resolver for the proxy TLD. Sets `proxy.dns` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_PROXY_DNS_PORT",
+          "description": "Port the loopback DNS resolver listens on. Sets `proxy.dns_port` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "15353"
+        },
+        {
+          "name": "PITCHFORK_PROXY_ENABLE",
+          "description": "Enable the reverse proxy server for daemons. Sets `proxy.enable` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_PROXY_HOST",
+          "description": "Bind address for the reverse proxy server. Sets `proxy.host` of the configuration of `pitchfork`.",
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "PITCHFORK_PROXY_HTTPS",
+          "description": "Enable HTTPS for the reverse proxy. Sets `proxy.https` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_PROXY_IDLE_TIMEOUT",
+          "description": "Stop proxy-started daemons after this long without proxy activity. Sets `proxy.idle_timeout` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_PROXY_LAN",
+          "description": "Enable LAN mode for the reverse proxy. Sets `proxy.lan` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_PROXY_LAN_IP",
+          "description": "Pin a specific LAN IP address instead of auto-detecting. Sets `proxy.lan_ip` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_PROXY_PORT",
+          "description": "Port the reverse proxy server listens on. Sets `proxy.port` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "443"
+        },
+        {
+          "name": "PITCHFORK_PROXY_SYNC_HOSTS",
+          "description": "Automatically sync slug hostnames to /etc/hosts (deprecated). Sets `proxy.sync_hosts` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_PROXY_TLD",
+          "description": "Top-level domain used for proxy URLs. Sets `proxy.tld` of the configuration of `pitchfork`.",
+          "default": "localhost"
+        },
+        {
+          "name": "PITCHFORK_PROXY_TLS_CERT",
+          "description": "Path to TLS certificate file (PEM format) for HTTPS proxy. Sets `proxy.tls_cert` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_PROXY_TLS_KEY",
+          "description": "Path to TLS private key file (PEM format) for HTTPS proxy. Sets `proxy.tls_key` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_PROXY_WILDCARD",
+          "description": "Enable wildcard subdomain matching for proxy routes. Sets `proxy.wildcard` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_SUPERVISOR_AUTO_START",
+          "description": "Automatically start the supervisor when a client command needs it. Sets `supervisor.auto_start` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_CLEANUP_ORPHANS",
+          "description": "Reconcile orphaned daemon processes when supervisor starts. Sets `supervisor.cleanup_orphans` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "PITCHFORK_CPU_VIOLATION_THRESHOLD",
+          "description": "Consecutive CPU-over-limit samples before killing a daemon. Sets `supervisor.cpu_violation_threshold` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "3"
+        },
+        {
+          "name": "PITCHFORK_CRON_CHECK_INTERVAL",
+          "description": "Interval for checking cron schedules. Sets `supervisor.cron_check_interval` of the configuration of `pitchfork`.",
+          "default": "10s"
+        },
+        {
+          "name": "PITCHFORK_FILE_WATCH_DEBOUNCE",
+          "description": "File watch debounce duration. Sets `supervisor.file_watch_debounce` of the configuration of `pitchfork`.",
+          "default": "1s"
+        },
+        {
+          "name": "PITCHFORK_HEALTH_CHECK_INTERVAL",
+          "description": "Default time between health probes. Sets `supervisor.health_check_interval` of the configuration of `pitchfork`.",
+          "default": "10s"
+        },
+        {
+          "name": "PITCHFORK_HEALTH_CHECK_RETRIES",
+          "description": "Default consecutive health-check failures before killing a daemon. Sets `supervisor.health_check_retries` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "3"
+        },
+        {
+          "name": "PITCHFORK_HEALTH_CMD_TIMEOUT",
+          "description": "Default per-probe timeout for `health_cmd`. Sets `supervisor.health_cmd_timeout` of the configuration of `pitchfork`.",
+          "default": "10s"
+        },
+        {
+          "name": "PITCHFORK_HEALTH_HTTP_TIMEOUT",
+          "description": "Default per-request timeout for `health_http`. Sets `supervisor.health_http_timeout` of the configuration of `pitchfork`.",
+          "default": "5s"
+        },
+        {
+          "name": "PITCHFORK_HEALTH_PORT_TIMEOUT",
+          "description": "Default per-connect timeout for `health_port`. Sets `supervisor.health_port_timeout` of the configuration of `pitchfork`.",
+          "default": "5s"
+        },
+        {
+          "name": "PITCHFORK_HTTP_CLIENT_TIMEOUT",
+          "description": "Timeout for HTTP ready checks. Sets `supervisor.http_client_timeout` of the configuration of `pitchfork`.",
+          "default": "5s"
+        },
+        {
+          "name": "PITCHFORK_LOG_FLUSH_INTERVAL",
+          "description": "Daemon log buffer flush interval. Sets `supervisor.log_flush_interval` of the configuration of `pitchfork`.",
+          "default": "500ms"
+        },
+        {
+          "name": "PITCHFORK_ONESHOT_TIMEOUT",
+          "description": "Maximum time to wait for a oneshot daemon to finish. Sets `supervisor.oneshot_timeout` of the configuration of `pitchfork`.",
+          "default": "1h"
+        },
+        {
+          "name": "PITCHFORK_ORPHAN_POLICY",
+          "description": "What to do with live orphaned daemons on supervisor startup: adopt or kill. Sets `supervisor.orphan_policy` of the configuration of `pitchfork`.",
+          "default": "adopt"
+        },
+        {
+          "name": "PITCHFORK_PORT_BUMP_ATTEMPTS",
+          "description": "Maximum port increment attempts when auto_bump_port is enabled. Sets `supervisor.port_bump_attempts` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "10"
+        },
+        {
+          "name": "PITCHFORK_READY_CHECK_INTERVAL",
+          "description": "Interval between ready checks (HTTP, TCP, command). Sets `supervisor.ready_check_interval` of the configuration of `pitchfork`.",
+          "default": "500ms"
+        },
+        {
+          "name": "PITCHFORK_RESTART_DELAY",
+          "description": "Delay between stop and start during restart. Sets `supervisor.restart_delay` of the configuration of `pitchfork`.",
+          "default": "100ms"
+        },
+        {
+          "name": "PITCHFORK_STOP_TIMEOUT",
+          "description": "Maximum time to wait for daemon to stop gracefully. Sets `supervisor.stop_timeout` of the configuration of `pitchfork`.",
+          "default": "5s"
+        },
+        {
+          "name": "PITCHFORK_USER",
+          "description": "Default user to run daemon processes as. Sets `supervisor.user` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_WATCH_INTERVAL",
+          "description": "File watcher config refresh interval. Sets `supervisor.watch_interval` of the configuration of `pitchfork`.",
+          "default": "10s"
+        },
+        {
+          "name": "PITCHFORK_WATCH_POLL_INTERVAL",
+          "description": "Polling watcher filesystem scan interval. Sets `supervisor.watch_poll_interval` of the configuration of `pitchfork`.",
+          "default": "500ms"
+        },
+        {
+          "name": "PITCHFORK_TUI_DARK_THEME",
+          "description": "Theme for a dark terminal. Sets `tui.dark_theme` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_TUI_LIGHT_THEME",
+          "description": "Theme for a light terminal. Sets `tui.light_theme` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_TUI_MESSAGE_DURATION",
+          "description": "Status message display duration. Sets `tui.message_duration` of the configuration of `pitchfork`.",
+          "default": "3s"
+        },
+        {
+          "name": "PITCHFORK_TUI_REFRESH_RATE",
+          "description": "Daemon list refresh interval. Sets `tui.refresh_rate` of the configuration of `pitchfork`.",
+          "default": "2s"
+        },
+        {
+          "name": "PITCHFORK_TUI_STAT_HISTORY",
+          "description": "Number of stat samples to keep for graphs. Sets `tui.stat_history` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "60"
+        },
+        {
+          "name": "PITCHFORK_TUI_THEME",
+          "description": "Color theme. Sets `tui.theme` of the configuration of `pitchfork`.",
+          "default": "auto"
+        },
+        {
+          "name": "PITCHFORK_TUI_TICK_RATE",
+          "description": "Event loop tick rate. Sets `tui.tick_rate` of the configuration of `pitchfork`.",
+          "default": "100ms"
+        },
+        {
+          "name": "PITCHFORK_WEB_AUTO_START",
+          "description": "Automatically start web UI when supervisor starts. Sets `web.auto_start` of the configuration of `pitchfork`.",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "PITCHFORK_WEB_BIND_ADDRESS",
+          "description": "Web server bind address. Sets `web.bind_address` of the configuration of `pitchfork`.",
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "PITCHFORK_WEB_BIND_PORT",
+          "description": "Default web server port. Sets `web.bind_port` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "3120"
+        },
+        {
+          "name": "PITCHFORK_WEB_LOG_LINES",
+          "description": "Initial number of log lines to display. Sets `web.log_lines` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "100"
+        },
+        {
+          "name": "PITCHFORK_WEB_PORT_ATTEMPTS",
+          "description": "Number of ports to try if default is in use. Sets `web.port_attempts` of the configuration of `pitchfork`.",
+          "type": "integer",
+          "default": "10"
+        },
+        {
+          "name": "PITCHFORK_WEB_SSE_POLL_INTERVAL",
+          "description": "Server-Sent Events poll interval for log streaming. Sets `web.sse_poll_interval` of the configuration of `pitchfork`.",
+          "default": "500ms"
+        },
+        {
+          "name": "PITCHFORK_WEB_TLS_CERT",
+          "description": "Path to TLS certificate file (PEM format) for serving the web UI over HTTPS. Sets `web.tls_cert` of the configuration of `pitchfork`."
+        },
+        {
+          "name": "PITCHFORK_WEB_TLS_KEY",
+          "description": "Path to TLS private key file (PEM format) matching `web.tls_cert`. Sets `web.tls_key` of the configuration of `pitchfork`."
+        }
+      ]
+    },
+    {
+      "name": "static-web-server",
+      "description": "Environment variables of static-web-server 2.44.2.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/static-web-server.env.schema",
+      "variables": [
+        {
+          "name": "SERVER_HOST",
+          "description": "Host address (E.g 127.0.0.1 or ::1). Sets `-a` of `static-web-server`.",
+          "default": "::"
+        },
+        {
+          "name": "SERVER_PORT",
+          "description": "Host port. Sets `-p` of `static-web-server`.",
+          "default": "80"
+        },
+        {
+          "name": "SERVER_LISTEN_FD",
+          "description": "Instead of binding to a TCP port, accept incoming connections to an already-bound TCP socket listener on the specified file descriptor number (usually zero). Requires that the parent process (e.g. inetd, launchd, or systemd) binds an address and port on behalf of static-web-server, before arranging for the resulting file descriptor to be inherited by static-web-server. Cannot be used in conjunction with the port and host arguments. The included systemd unit file utilises this feature to increase security by allowing the static-web-server to be sandboxed more completely. Sets `-f` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_THREADS_MULTIPLIER",
+          "description": "Number of worker threads multiplier that'll be multiplied by the number of system CPUs using the formula: `worker threads = number of CPUs * n` where `n` is the value that changes here. When multiplier value is 0 or 1 then one thread per core is used. Number of worker threads result should be a number between 1 and 32,768 though it is advised to keep this value on the smaller side. Sets `-n` of `static-web-server`.",
+          "default": "1"
+        },
+        {
+          "name": "SERVER_MAX_BLOCKING_THREADS",
+          "description": "Maximum number of blocking threads. Sets `-b` of `static-web-server`.",
+          "default": "512"
+        },
+        {
+          "name": "SERVER_ROOT",
+          "description": "Root directory path of static files. Sets `-d` of `static-web-server`.",
+          "default": "./public"
+        },
+        {
+          "name": "SERVER_USE_RELATIVE_ROOT",
+          "description": "Resolve the web root directory at request time rather than at startup, allowing symlinked root directories to be swapped at runtime. Sets `--use-relative-root` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_ERROR_PAGE_50X",
+          "description": "HTML file path for 50x errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory. Sets `--page50x` of `static-web-server`.",
+          "default": "./50x.html"
+        },
+        {
+          "name": "SERVER_ERROR_PAGE_404",
+          "description": "HTML file path for 404 errors. If the path is not specified or simply doesn't exist then the server will use a generic HTML error message. If a relative path is used then it will be resolved under the root directory. Sets `--page404` of `static-web-server`.",
+          "default": "./404.html"
+        },
+        {
+          "name": "SERVER_FALLBACK_PAGE",
+          "description": "A HTML file path (not relative to the root) used for GET requests when the requested path doesn't exist. The fallback page is served with a 200 status code, useful when using client routers. If the path doesn't exist then the feature is not activated. Sets `--page-fallback` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_LOG_LEVEL",
+          "description": "Specify a logging level in lower case. Values: error, warn, info, debug or trace. Sets `-g` of `static-web-server`.",
+          "default": "error"
+        },
+        {
+          "name": "SERVER_LOG_WITH_ANSI",
+          "description": "Enable or disable ANSI escape codes for colors and other text formatting of the log output. Sets `--log-with-ansi` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_CORS_ALLOW_ORIGINS",
+          "description": "Specify an optional CORS list of allowed origin hosts separated by commas. Host ports or protocols aren't being checked. Use an asterisk (*) to allow any host. Sets `-c` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_CORS_ALLOW_HEADERS",
+          "description": "Specify an optional CORS list of allowed headers separated by commas. Default \"origin, content-type\". It requires `--cors-allow-origins` to be used along with. Sets `-j` of `static-web-server`.",
+          "default": "origin, content-type, authorization"
+        },
+        {
+          "name": "SERVER_CORS_EXPOSE_HEADERS",
+          "description": "Specify an optional CORS list of exposed headers separated by commas. Default \"origin, content-type\". It requires `--cors-expose-origins` to be used along with. Sets `--cors-expose-headers` of `static-web-server`.",
+          "default": "origin, content-type"
+        },
+        {
+          "name": "SERVER_HTTP2_TLS",
+          "description": "Enable HTTP/2 with TLS support. Sets `-t` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_HTTP2_TLS_CERT",
+          "description": "Specify the file path to read the certificate. Sets `--http2-tls-cert` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_HTTP2_TLS_KEY",
+          "description": "Specify the file path to read the private key. Sets `--http2-tls-key` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_HTTPS_REDIRECT",
+          "description": "Redirect all requests with scheme \"http\" to \"https\" for the current server instance. It depends on \"http2\" to be enabled. Sets `--https-redirect` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_HTTPS_REDIRECT_HOST",
+          "description": "Canonical host name or IP of the HTTPS (HTTPS/2) server. It depends on \"https_redirect\" to be enabled. Sets `--https-redirect-host` of `static-web-server`.",
+          "default": "localhost"
+        },
+        {
+          "name": "SERVER_HTTPS_REDIRECT_FROM_PORT",
+          "description": "HTTP host port where the redirect server will listen for requests to redirect them to HTTPS. It depends on \"https_redirect\" to be enabled. Sets `--https-redirect-from-port` of `static-web-server`.",
+          "default": "80"
+        },
+        {
+          "name": "SERVER_HTTPS_REDIRECT_FROM_HOSTS",
+          "description": "List of host names or IPs allowed to redirect from. HTTP requests must contain the HTTP 'Host' header and match against this list. It depends on \"https_redirect\" to be enabled. Sets `--https-redirect-from-hosts` of `static-web-server`.",
+          "default": "localhost"
+        },
+        {
+          "name": "SERVER_INDEX_FILES",
+          "description": "List of files that will be used as an index for requests ending with the slash character (‘/’). Files are checked in the specified order. Sets `--index-files` of `static-web-server`.",
+          "default": "index.html"
+        },
+        {
+          "name": "SERVER_COMPRESSION",
+          "description": "Gzip, Deflate, Brotli or Zstd compression on demand determined by the Accept-Encoding header and applied to text-based web file types only. Sets `-x` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_COMPRESSION_LEVEL",
+          "description": "Compression level to apply for Gzip, Deflate, Brotli or Zstd compression. Sets `--compression-level` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "fastest",
+            "best",
+            "default"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "SERVER_COMPRESSION_STATIC",
+          "description": "Look up the pre-compressed file variant (`.gz`, `.br` or `.zst`) on disk of a requested file and serves it directly if available. The compression type is determined by the `Accept-Encoding` header. Sets `--compression-static` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_DIRECTORY_LISTING",
+          "description": "Enable directory listing for all requests ending with the slash character (‘/’). Sets `-z` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_DIRECTORY_LISTING_ORDER",
+          "description": "Specify a default code number to order directory listing entries per `Name`, `Last modified` or `Size` attributes (columns). Code numbers supported: 0 (Name asc), 1 (Name desc), 2 (Last modified asc), 3 (Last modified desc), 4 (Size asc), 5 (Size desc). Default 6 (unordered). Sets `--directory-listing-order` of `static-web-server`.",
+          "default": "6"
+        },
+        {
+          "name": "SERVER_DIRECTORY_LISTING_FORMAT",
+          "description": "Specify a content format for directory listing entries. Formats supported: \"html\" or \"json\". Default \"html\". Sets `--directory-listing-format` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "html",
+            "json"
+          ],
+          "default": "html"
+        },
+        {
+          "name": "SERVER_DIRECTORY_LISTING_DOWNLOAD",
+          "description": "Specify list of enabled format(s) for directory download. Format supported: `targz`. Default to empty list (disabled). Sets `--directory-listing-download` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "targz"
+          ]
+        },
+        {
+          "name": "SERVER_SECURITY_HEADERS",
+          "description": "Enable security headers by default when HTTP/2 feature is activated. Headers included: \"Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\" (2 years max-age), \"X-Frame-Options: DENY\" and \"Content-Security-Policy: frame-ancestors 'self'\". Sets `--security-headers` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_CACHE_CONTROL_HEADERS",
+          "description": "Enable cache control headers for incoming requests based on a set of file types. The file type list can be found on `src/control_headers.rs` file. Sets `-e` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_BASIC_AUTH",
+          "description": "It provides The \"Basic\" HTTP Authentication scheme using credentials as \"user-id:password\" pairs. Password must be encoded using the \"BCrypt\" password-hashing function. Sets `--basic-auth` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_GRACE_PERIOD",
+          "description": "Defines a grace period in seconds after a `SIGTERM` signal is caught which will delay the server before to shut it down gracefully. The maximum value is 255 seconds. Sets `-q` of `static-web-server`.",
+          "default": "0"
+        },
+        {
+          "name": "SERVER_CONFIG_FILE",
+          "description": "Server TOML configuration file path. Sets `-w` of `static-web-server`.",
+          "default": "./sws.toml"
+        },
+        {
+          "name": "SERVER_LOG_REMOTE_ADDRESS",
+          "description": "Log incoming requests information along with its remote address if available using the `info` log level. Sets `--log-remote-address` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_LOG_X_REAL_IP",
+          "description": "Log the X-Real-IP header for remote IP information. Sets `--log-x-real-ip` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_LOG_FORWARDED_FOR",
+          "description": "Log the X-Forwarded-For header for remote IP information. Sets `--log-forwarded-for` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_TRUSTED_PROXIES",
+          "description": "List of IPs to use X-Forwarded-For from. The default is to trust all. Sets `--trusted-proxies` of `static-web-server`."
+        },
+        {
+          "name": "SERVER_REDIRECT_TRAILING_SLASH",
+          "description": "Check for a trailing slash in the requested directory URI and redirect permanently (308) to the same path with a trailing slash suffix if it is missing. Sets `--redirect-trailing-slash` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_IGNORE_HIDDEN_FILES",
+          "description": "Ignore hidden files/directories (dotfiles), preventing them to be served and being included in auto HTML index pages (directory listing). Sets `--ignore-hidden-files` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_DISABLE_SYMLINKS",
+          "description": "Prevent following files or directories if any path name component is a symbolic link. Sets `--disable-symlinks` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_ACCEPT_MARKDOWN",
+          "description": "Enable markdown content negotiation. When a client sends Accept: text/markdown, serve .md or .html.md files if available. Sets `--accept-markdown` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_TEXT_CHARSET",
+          "description": "Set a default `charset=utf-8` parameter on limited set of `text` responses that don't already have one. Sets `--text-charset` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "true"
+        },
+        {
+          "name": "SERVER_HEALTH",
+          "description": "Add a /health endpoint that doesn't generate any log entry and returns a 200 status code. This is especially useful with Kubernetes liveness and readiness probes. Sets `--health` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_METRICS",
+          "description": "Enable the /metrics endpoint that exposes Prometheus metrics for HTTP requests, connections, and latency. Sets `--metrics` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_MAINTENANCE_MODE",
+          "description": "Enable the server's maintenance mode functionality. Sets `--maintenance-mode` of `static-web-server`.",
+          "type": "enum",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "SERVER_MAINTENANCE_MODE_STATUS",
+          "description": "Provide a custom HTTP status code when entering into maintenance mode. Default 503. Sets `--maintenance-mode-status` of `static-web-server`.",
+          "default": "503"
+        },
+        {
+          "name": "SERVER_MAINTENANCE_MODE_FILE",
+          "description": "Provide a custom maintenance mode HTML file. If not provided then a generic message will be displayed. Sets `--maintenance-mode-file` of `static-web-server`."
+        }
+      ]
+    },
+    {
+      "name": "ties",
+      "description": "Environment variables of the ties service of github:ngi-nix/forge.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/ties.env.schema",
+      "variables": [
+        {
+          "name": "TIES_BASE_URL",
+          "description": "Public URL of this instance."
+        }
+      ]
+    },
+    {
+      "name": "usage",
+      "description": "Environment variables of usage 7.3.0.",
+      "url": "https://kiaragrouwstra.github.io/env-spec-store/schemas/usage.env.schema",
+      "variables": [
+        {
+          "name": "JDX_USAGE_BIN",
+          "description": "The `usage` executable the script calls back to, when it is not `usage` on PATH. Sets `--usage-bin` of 2 commands of `usage`.",
+          "default": "usage"
+        }
+      ]
+    }
+  ]
+}
